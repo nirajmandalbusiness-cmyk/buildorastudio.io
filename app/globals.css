@@ -1,0 +1,43 @@
+/* src/app/globals.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply scroll-smooth;
+  }
+  
+  body {
+    @apply bg-background text-text-primary;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-surface/80 backdrop-blur-xl border border-white/10;
+  }
+  
+  .glass-hover {
+    @apply hover:bg-surface/90 hover:border-white/20 transition-all duration-300;
+  }
+  
+  .card {
+    @apply bg-surface rounded-2xl border border-white/5 p-8;
+  }
+  
+  .card-hover {
+    @apply hover:border-accent/20 hover:shadow-lg hover:shadow-accent/5 transition-all duration-300 hover:-translate-y-1;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-accent to-blue-500 bg-clip-text text-transparent;
+  }
+  
+  .grid-bg {
+    background-image: radial-gradient(circle, rgba(6, 182, 212, 0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+}
