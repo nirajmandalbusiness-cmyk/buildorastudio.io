@@ -1,0 +1,347 @@
+/* src/app/globals.css - Updated with proper padding and margins */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --brand-orange: 255, 152, 0;
+    --brand-navy: 31, 48, 94;
+    --surface-light: 36, 54, 101;
+    --surface-dark: 26, 40, 80;
+    --side-padding: 1.5rem;
+    --side-padding-lg: 3rem;
+  }
+
+  * {
+    @apply border-white/[0.04];
+  }
+
+  body {
+    background: #1F305E;
+    @apply text-slate-100 antialiased;
+    font-feature-settings: "ss01", "ss02", "cv01", "cv02";
+    letter-spacing: -0.011em;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: rgba(255, 152, 0, 0.25);
+    color: #fff;
+  }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #1A2850; }
+  ::-webkit-scrollbar-thumb { 
+    background: rgba(255, 152, 0, 0.2);
+    border-radius: 100px;
+  }
+  ::-webkit-scrollbar-thumb:hover { 
+    background: rgba(255, 152, 0, 0.35);
+  }
+}
+
+@layer components {
+  /* ========== SURFACES ========== */
+  .glass {
+    background: rgba(36, 54, 101, 0.7);
+    backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid rgba(255, 152, 0, 0.06);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  }
+
+  .glass-hover {
+    @apply transition-all duration-500 ease-out cursor-pointer;
+  }
+  .glass-hover:hover {
+    background: rgba(36, 54, 101, 0.85);
+    border-color: rgba(255, 152, 0, 0.15);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3), 0 0 60px -10px rgba(255, 152, 0, 0.08);
+    transform: translateY(-2px);
+  }
+
+  .surface {
+    background: #243665;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.15);
+  }
+
+  .surface-raised {
+    background: linear-gradient(135deg, #243665, #1F305E);
+    border: 1px solid rgba(255, 152, 0, 0.06);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  }
+
+  .card {
+    @apply rounded-2xl relative overflow-hidden;
+    background: linear-gradient(135deg, rgba(36, 54, 101, 0.6), rgba(26, 40, 80, 0.8));
+    border: 1px solid rgba(255, 152, 0, 0.05);
+    transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .card:hover {
+    border-color: rgba(255, 152, 0, 0.15);
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.3), 0 0 60px -8px rgba(255, 152, 0, 0.06);
+    transform: translateY(-4px);
+  }
+
+  /* ========== BUTTONS ========== */
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center px-8 py-4 
+           font-semibold text-white rounded-xl overflow-hidden
+           transition-all duration-300;
+    background: #FF9800;
+    box-shadow: 0 4px 24px rgba(255, 152, 0, 0.25);
+  }
+  .btn-primary:hover {
+    background: #FFB74D;
+    box-shadow: 0 8px 32px rgba(255, 152, 0, 0.4);
+    transform: translateY(-2px);
+  }
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+
+  .btn-secondary {
+    @apply relative inline-flex items-center justify-center px-8 py-4 
+           font-semibold text-slate-200 rounded-xl
+           transition-all duration-300;
+    background: rgba(36, 54, 101, 0.8);
+    border: 1px solid rgba(255, 152, 0, 0.12);
+  }
+  .btn-secondary:hover {
+    border-color: rgba(255, 152, 0, 0.25);
+    background: rgba(36, 54, 101, 0.95);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    transform: translateY(-2px);
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center px-6 py-3
+           text-sm font-medium text-slate-400 rounded-xl
+           transition-all duration-300;
+  }
+  .btn-ghost:hover {
+    color: #FF9800;
+    background: rgba(255, 152, 0, 0.05);
+  }
+
+  /* ========== TYPOGRAPHY ========== */
+  .heading-xl {
+    @apply text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight leading-[1.05];
+  }
+  .heading-lg {
+    @apply text-3xl lg:text-4xl xl:text-5xl font-bold tracking-tight leading-tight;
+  }
+  .heading-md {
+    @apply text-2xl lg:text-3xl font-bold tracking-tight;
+  }
+
+  .body-lg {
+    @apply text-lg lg:text-xl text-slate-400 leading-relaxed font-light;
+  }
+  .body-base {
+    @apply text-base text-slate-400 leading-relaxed;
+  }
+  .body-sm {
+    @apply text-sm text-slate-500 leading-relaxed;
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, #FF9800, #FFB74D, #FF9800);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 3s ease-in-out infinite;
+  }
+
+  .label {
+    @apply text-xs font-medium tracking-widest uppercase;
+  }
+
+  /* ========== BADGES & TAGS ========== */
+  .badge {
+    @apply inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium;
+  }
+  
+  .badge-primary {
+    background: rgba(255, 152, 0, 0.1);
+    color: #FF9800;
+    border: 1px solid rgba(255, 152, 0, 0.15);
+  }
+  
+  .badge-success {
+    background: rgba(52, 211, 153, 0.1);
+    color: #34D399;
+    border: 1px solid rgba(52, 211, 153, 0.15);
+  }
+  
+  .badge-neutral {
+    background: rgba(255, 255, 255, 0.05);
+    color: #94A3B8;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .tag {
+    @apply inline-flex items-center px-3 py-1 text-[11px] font-medium rounded-full;
+    background: rgba(255, 152, 0, 0.05);
+    border: 1px solid rgba(255, 152, 0, 0.08);
+    color: #FFB74D;
+  }
+
+  /* ========== DIVIDERS ========== */
+  .divider {
+    @apply w-full h-px my-8;
+    background: linear-gradient(90deg, transparent, rgba(255, 152, 0, 0.15), transparent);
+  }
+
+  .divider-vertical {
+    @apply w-px h-full mx-4;
+    background: linear-gradient(180deg, transparent, rgba(255, 152, 0, 0.15), transparent);
+  }
+
+  /* ========== LAYOUT ========== */
+  .container-wide {
+    @apply max-w-7xl mx-auto;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  
+  @media (min-width: 768px) {
+    .container-wide {
+      padding-left: 2.5rem;
+      padding-right: 2.5rem;
+    }
+  }
+  
+  @media (min-width: 1024px) {
+    .container-wide {
+      padding-left: 4rem;
+      padding-right: 4rem;
+    }
+  }
+
+  .container-narrow {
+    @apply max-w-4xl mx-auto;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  
+  @media (min-width: 768px) {
+    .container-narrow {
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+  }
+  
+  @media (min-width: 1024px) {
+    .container-narrow {
+      padding-left: 3rem;
+      padding-right: 3rem;
+    }
+  }
+
+  .section {
+    @apply relative;
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+  }
+  
+  @media (min-width: 768px) {
+    .section {
+      padding-top: 8rem;
+      padding-bottom: 8rem;
+    }
+  }
+  
+  @media (min-width: 1024px) {
+    .section {
+      padding-top: 10rem;
+      padding-bottom: 10rem;
+    }
+  }
+
+  /* ========== ACCENTS ========== */
+  .accent-line {
+    @apply w-12 h-[2px];
+    background: linear-gradient(90deg, #FF9800, transparent);
+  }
+
+  .glow-dot {
+    @apply w-2 h-2 rounded-full;
+    background: #FF9800;
+    box-shadow: 0 0 12px rgba(255, 152, 0, 0.5);
+  }
+
+  .glow-dot-pulse {
+    @apply glow-dot relative;
+  }
+  .glow-dot-pulse::after {
+    content: '';
+    @apply absolute inset-0 rounded-full;
+    background: #FF9800;
+    animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+
+  /* ========== SECTION SPACING HELPERS ========== */
+  .section-header {
+    @apply mb-12 md:mb-16 lg:mb-20;
+  }
+
+  .content-gap {
+    @apply space-y-6 md:space-y-8 lg:space-y-12;
+  }
+
+  .grid-gap {
+    @apply gap-6 md:gap-8 lg:gap-10;
+  }
+
+  .card-padding {
+    @apply p-6 md:p-8 lg:p-10;
+  }
+}
+
+@layer utilities {
+  @keyframes shimmer {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  @keyframes ping {
+    75%, 100% { transform: scale(2); opacity: 0; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.6; }
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  .animate-float-delayed {
+    animation: float 6s ease-in-out 2s infinite;
+  }
+  .animate-float-slow {
+    animation: float 8s ease-in-out infinite;
+  }
+  .animate-pulse-glow {
+    animation: pulse-glow 3s ease-in-out infinite;
+  }
+
+  /* Background patterns */
+  .bg-grid {
+    background-image: 
+      linear-gradient(rgba(255, 152, 0, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 152, 0, 0.03) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .bg-dots {
+    background-image: radial-gradient(rgba(255, 152, 0, 0.08) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+}
